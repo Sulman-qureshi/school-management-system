@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Al-Noor Public School — School Management</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --bg:#eef1f5; --card:#ffffff; --ink:#17233a; --muted:#5f6d82;
+    --navy:#16305c; --navy-dark:#0e2140; --green:#2f7a5c; --green-soft:#e1efe8;
+    --gold:#c79a2e; --gold-dark:#8a6414; --gold-soft:#f6ecd2;
+    --line:#d9e0ea; --line-soft:#e7ecf2;
+    --burgundy:#7a2434; --burgundy-soft:#f4e3e6;
+  }
+  body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:14px}
+  .layout{display:flex;min-height:100vh}
+
+  .side{width:234px;flex:0 0 234px;background:var(--navy-dark);color:#dbe4f2;display:flex;flex-direction:column;padding:22px 0 18px}
+  .brand{display:flex;gap:12px;align-items:center;padding:0 20px 20px;border-bottom:1px solid rgba(212,169,60,.32)}
+  .crest{width:44px;height:44px;flex:0 0 44px;border:1.5px solid #d4a93c;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-size:15px;letter-spacing:1px;color:#e8c66a;background:rgba(199,154,46,.12)}
+  .brand h1{font-family:Georgia,"Times New Roman",serif;font-size:16.5px;font-weight:600;line-height:1.25}
+  .brand p{font-size:11.5px;color:#9fb0c9;margin-top:3px;white-space:nowrap}
+  nav{padding:16px 12px 8px}
+  nav .cap{font-size:10.5px;letter-spacing:1.6px;text-transform:uppercase;color:#8fa3c0;padding:10px 10px 6px}
+  nav a{display:flex;align-items:center;gap:11px;color:#dbe4f2;text-decoration:none;padding:9px 10px;border-radius:7px;font-size:13.5px;margin-bottom:2px;cursor:pointer}
+  nav a svg{width:17px;height:17px;flex:0 0 17px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
+  nav a:hover{background:rgba(255,255,255,.06)}
+  nav a.on{background:#1d3d6b;color:#fff;box-shadow:inset 3px 0 0 #d4a93c}
+  nav a .pill{margin-left:auto;background:#d4a93c;color:#0e2140;font-size:11px;font-weight:700;border-radius:20px;padding:1px 8px}
+  .side-foot{margin:14px 14px 0;padding:13px 14px;background:rgba(255,255,255,.05);border:1px solid rgba(219,228,242,.16);border-radius:10px}
+  .side-foot b{font-size:13px;display:block}
+  .side-foot span{font-size:12px;color:#9fb0c9}
+  .term{margin-top:9px;height:5px;background:rgba(255,255,255,.14);border-radius:4px;overflow:hidden}
+  .term i{display:block;height:100%;width:62%;background:#d4a93c;border-radius:4px}
+
+  main{flex:1;min-width:0;padding:20px 26px 24px}
+  .top{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+  .top h2{font-family:Georgia,serif;font-size:24px;font-weight:600}
+  .top .sub{color:var(--muted);font-size:13px;margin-top:2px}
+  .top .spacer{flex:1}
+  .search{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px;width:262px}
+  .search svg{width:15px;height:15px;stroke:var(--muted);fill:none;stroke-width:2;stroke-linecap:round}
+  .search input{border:0;outline:0;background:none;font:inherit;font-size:13px;width:100%;color:var(--ink)}
+  .btn{border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:13px;font-weight:600;padding:8px 14px;border-radius:8px;cursor:pointer}
+  .btn:hover{border-color:#b9c6d8}
+  .btn.primary{background:var(--navy);border-color:var(--navy);color:#fff}
+  .btn.primary:hover{background:#1d3d6b}
+  .avatar{width:38px;height:38px;border-radius:50%;background:var(--burgundy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px}
+
+  .classbar{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+  .classbar span{font-size:12.5px;color:var(--muted);font-weight:600;margin-right:2px}
+  .chip{border:1px solid var(--line);background:var(--card);padding:6px 14px;border-radius:20px;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;color:#3d4c64}
+  .chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+  .classbar .note{margin-left:auto;font-size:12px;color:var(--muted)}
+
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:14px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:15px 17px;box-shadow:0 1px 2px rgba(23,35,58,.06)}
+  .stat .lbl{font-size:12px;color:var(--muted);font-weight:600;letter-spacing:.4px;text-transform:uppercase;display:flex;justify-content:space-between;align-items:center}
+  .stat .dot{width:8px;height:8px;border-radius:50%}
+  .stat .val{font-family:Georgia,serif;font-size:29px;margin:6px 0 3px}
+  .stat .val small{font-size:15px;color:var(--muted)}
+  .stat .hint{font-size:12.5px;color:var(--muted)}
+  .up{color:var(--green);font-weight:700}.warn{color:var(--gold-dark);font-weight:700}
+
+  .grid{display:grid;grid-template-columns:minmax(0,1fr) 348px;gap:14px;align-items:start}
+  .col{display:flex;flex-direction:column;gap:14px;min-width:0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:17px 19px;box-shadow:0 1px 2px rgba(23,35,58,.06)}
+  .card h3{font-family:Georgia,serif;font-size:16px;font-weight:600}
+  .card .cap{font-size:12.5px;color:var(--muted);margin-top:2px}
+  .card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px}
+  .link{font-size:12.5px;font-weight:700;color:var(--navy);cursor:pointer;white-space:nowrap;padding-top:3px}
+
+  .duo{display:grid;grid-template-columns:1.25fr 1fr;gap:14px}
+  .bars{display:flex;align-items:flex-end;gap:14px;height:128px;padding:6px 4px 0;border-bottom:1px solid var(--line)}
+  .bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:6px}
+  .bar .pct{font-size:11.5px;font-weight:700;color:#3d4c64}
+  .bar i{display:block;width:100%;max-width:38px;background:#2b4c7e;border-radius:5px 5px 0 0;transition:height .45s ease}
+  .bar.today i{background:var(--gold)}
+  .bar.low i{background:var(--burgundy)}
+  .days{display:flex;gap:14px;padding:7px 4px 0}
+  .days span{flex:1;text-align:center;font-size:11.5px;color:var(--muted);font-weight:600}
+
+  .perf-row{display:grid;grid-template-columns:64px 1fr 44px;align-items:center;gap:10px;margin-bottom:12px;font-size:13px}
+  .perf-row:last-child{margin-bottom:2px}
+  .track{height:8px;background:var(--line-soft);border-radius:5px;overflow:hidden}
+  .track i{display:block;height:100%;border-radius:5px;background:#4a6fa5;transition:width .45s ease}
+  .perf-row b{text-align:right;font-size:13px}
+
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th{text-align:left;font-size:11px;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);padding:0 10px 9px 0;border-bottom:1px solid var(--line)}
+  td{padding:10px 10px 10px 0;border-bottom:1px solid var(--line-soft);vertical-align:middle}
+  tr:last-child td{border-bottom:0}
+  .stu{display:flex;align-items:center;gap:10px}
+  .ini{width:32px;height:32px;flex:0 0 32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:700;color:#fff}
+  .stu b{display:block;font-size:13.5px}
+  .stu span{font-size:12px;color:var(--muted)}
+  .badge{font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:20px;white-space:nowrap}
+  .b-ok{background:var(--green-soft);color:#1f5c42}
+  .b-pend{background:var(--gold-soft);color:#7c5a10}
+  .b-doc{background:var(--burgundy-soft);color:var(--burgundy)}
+  .empty{padding:22px 0;text-align:center;color:var(--muted);font-size:13px}
+
+  .fee-top{display:flex;align-items:baseline;gap:8px;margin-bottom:4px}
+  .fee-top .amt{font-family:Georgia,serif;font-size:27px}
+  .fee-top span{color:var(--muted);font-size:12.5px}
+  .fee-track{height:11px;background:var(--line-soft);border-radius:6px;overflow:hidden;margin:10px 0 12px}
+  .fee-track i{display:block;height:100%;background:var(--gold);border-radius:6px;transition:width .45s ease}
+  .fee-rows{font-size:13px}
+  .fee-rows div{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed var(--line-soft)}
+  .fee-rows div:last-child{border-bottom:0}
+  .fee-rows span{color:var(--muted)}
+
+  .reg-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line-soft)}
+  .reg-row:last-of-type{border-bottom:0}
+  .reg-row .who{flex:1;min-width:0}
+  .reg-row .who b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .reg-row .who span{font-size:12px;color:var(--muted)}
+  .seg{display:flex;border:1px solid var(--line);border-radius:7px;overflow:hidden}
+  .seg button{border:0;background:#fff;font:inherit;font-size:11.5px;font-weight:700;padding:5px 9px;cursor:pointer;color:#71809a}
+  .seg button+button{border-left:1px solid var(--line-soft)}
+  .seg button.p-on{background:var(--green);color:#fff}
+  .seg button.a-on{background:var(--burgundy);color:#fff}
+  .seg button.l-on{background:var(--gold);color:#0e2140}
+  .reg-foot{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+  .reg-foot span{font-size:12.5px;color:var(--muted)}
+  .reg-foot b{color:var(--ink)}
+
+  .tabs{display:flex;gap:4px;background:var(--line-soft);border-radius:8px;padding:3px}
+  .tabs button{border:0;background:none;font:inherit;font-size:12.5px;font-weight:700;padding:5px 13px;border-radius:6px;cursor:pointer;color:var(--muted)}
+  .tabs button.on{background:var(--card);color:var(--navy);box-shadow:0 1px 2px rgba(23,35,58,.14)}
+  .notice{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line-soft)}
+  .notice:last-child{border-bottom:0;padding-bottom:2px}
+  .ndate{flex:0 0 42px;text-align:center;background:var(--gold-soft);border-radius:8px;padding:6px 0;height:fit-content}
+  .ndate b{display:block;font-family:Georgia,serif;font-size:16px;color:var(--gold-dark);line-height:1.1}
+  .ndate span{font-size:10.5px;font-weight:700;letter-spacing:.6px;color:#946b12;text-transform:uppercase}
+  .notice b{font-size:13.5px;display:block}
+  .notice p{font-size:12.5px;color:var(--muted);margin-top:2px;line-height:1.45}
+  .tt-row{display:flex;gap:12px;padding:8.5px 0;border-bottom:1px solid var(--line-soft);font-size:13px;align-items:center}
+  .tt-row:last-child{border-bottom:0}
+  .tt-row time{flex:0 0 86px;color:var(--muted);font-weight:600;font-size:12.5px}
+  .tt-row b{flex:1}
+  .tt-row span{color:var(--muted);font-size:12.5px}
+  .tt-row.now{background:#f8efd6;margin:0 -10px;padding-left:10px;padding-right:10px;border-radius:7px}
+  .tt-row.now time{color:var(--gold-dark)}
+  .hidden{display:none}
+  .toast{position:fixed;right:24px;bottom:24px;background:var(--navy-dark);color:#eef2f8;padding:12px 18px;border-radius:9px;font-size:13.5px;box-shadow:0 8px 24px rgba(14,33,64,.28);opacity:0;transform:translateY(8px);transition:.25s;pointer-events:none}
+  .toast.show{opacity:1;transform:none}
+  @media(max-width:1080px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.duo{grid-template-columns:1fr}}
+  @media(max-width:720px){.side{display:none}main{padding:16px}}
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="side">
+    <div class="brand">
+      <div class="crest">AN</div>
+      <div><h1>Al-Noor Public School</h1><p>Sargodha &middot; 2026&ndash;27</p></div>
+    </div>
+    <nav id="nav">
+      <div class="cap">Overview</div>
+      <a class="on"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>Dashboard</a>
+      <a><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5"/><path d="M16 5.2a3.5 3.5 0 0 1 0 6.1M18.5 15.4c1.6.7 2.6 2.2 3 4.6"/></svg>Students<span class="pill">1,284</span></a>
+      <a><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4a2 2 0 0 0-2-2H6.5A2.5 2.5 0 0 0 4 4.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>Teachers</a>
+      <a><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 16l2 2 4-4"/></svg>Attendance</a>
+      <div class="cap">Office</div>
+      <a><svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="13" rx="2"/><path d="M2.5 10h19M6 15h4"/></svg>Fees &amp; Vouchers</a>
+      <a><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M9.5 21v-6h5v6"/></svg>Classes</a>
+      <a><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>Timetable</a>
+      <a><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M10.3 21a2 2 0 0 0 3.4 0"/></svg>Notices<span class="pill">3</span></a>
+      <a><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>Reports</a>
+      <a><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.5-2-3.4-2.3 1a7 7 0 0 0-2-1.2L14.2 3h-4l-.4 2.7a7 7 0 0 0-2 1.2l-2.3-1-2 3.4 2 1.5A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.5 2 3.4 2.3-1a7 7 0 0 0 2 1.2l.4 2.7h4l.4-2.7a7 7 0 0 0 2-1.2l2.3 1 2-3.4-2-1.5c.1-.4.1-.8.1-1.2z"/></svg>Settings</a>
+    </nav>
+    <div class="side-foot">
+      <b>Second term</b>
+      <span>Week 9 of 15 &middot; exams from 16 Feb</span>
+      <div class="term"><i></i></div>
+    </div>
+  </aside>
+
+  <main>
+    <div class="top">
+      <div>
+        <h2>Good morning, Sir Imran</h2>
+        <p class="sub">Wednesday, 30 December 2026 &middot; here is how the school looks today</p>
+      </div>
+      <div class="spacer"></div>
+      <label class="search">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="q" type="text" placeholder="Search a student or guardian&hellip;">
+      </label>
+      <button class="btn" id="exportBtn">Export</button>
+      <button class="btn primary" id="admitBtn">+ New admission</button>
+      <div class="avatar" title="Imran Shahid — Principal">IS</div>
+    </div>
+
+    <div class="classbar" id="classbar">
+      <span>Viewing</span>
+      <button class="chip on" data-cls="all">Whole school</button>
+      <button class="chip" data-cls="6">Class 6</button>
+      <button class="chip" data-cls="7">Class 7</button>
+      <button class="chip" data-cls="8">Class 8</button>
+      <button class="chip" data-cls="9">Class 9</button>
+      <button class="chip" data-cls="10">Class 10</button>
+      <span class="note">Sample data for preview</span>
+    </div>
+
+    <section class="stats">
+      <div class="stat"><div class="lbl">Students <i class="dot" style="background:var(--navy)"></i></div>
+        <div class="val" id="stStudents">1,284</div><p class="hint" id="stStudentsHint"><span class="up">+18</span> admissions this month</p></div>
+      <div class="stat"><div class="lbl">Teachers <i class="dot" style="background:var(--green)"></i></div>
+        <div class="val" id="stTeachers">46</div><p class="hint" id="stTeachersHint">2 on leave today</p></div>
+      <div class="stat"><div class="lbl">Present today <i class="dot" style="background:var(--gold)"></i></div>
+        <div class="val" id="stPresent">94.2<small>%</small></div><p class="hint" id="stPresentHint">1,210 of 1,284 marked in</p></div>
+      <div class="stat"><div class="lbl">Fee collected &middot; Dec <i class="dot" style="background:var(--burgundy)"></i></div>
+        <div class="val" id="stFee">Rs 38.6<small> lac</small></div><p class="hint" id="stFeeHint"><span class="warn">87%</span> of Rs 44.2 lac due</p></div>
+    </section>
+
+    <div class="grid">
+      <div class="col">
+        <div class="duo">
+          <section class="card">
+            <div class="card-head">
+              <div><h3>Attendance this week</h3><p class="cap" id="attCap">Whole school, morning register</p></div>
+              <span class="link" id="attLink">Full register &rarr;</span>
+            </div>
+            <div class="bars" id="bars"></div>
+            <div class="days"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+          </section>
+
+          <section class="card">
+            <div class="card-head">
+              <div><h3>Class performance</h3><p class="cap">Average marks, December tests</p></div>
+            </div>
+            <div id="perf"></div>
+          </section>
+        </div>
+
+        <section class="card">
+          <div class="card-head">
+            <div><h3>Recent admissions</h3><p class="cap" id="admCap">Latest enrolments, newest first</p></div>
+            <span class="link">All students &rarr;</span>
+          </div>
+          <table>
+            <thead><tr><th>Student</th><th>Class</th><th>Guardian</th><th>Admitted</th><th>Fee status</th></tr></thead>
+            <tbody id="admBody"></tbody>
+          </table>
+          <p class="empty hidden" id="admEmpty">No admission matches that search.</p>
+        </section>
+      </div>
+
+      <div class="col">
+        <section class="card">
+          <div class="card-head">
+            <div><h3>December fee collection</h3><p class="cap" id="feeCap">Vouchers due 10 December</p></div>
+            <span class="link">Reminders</span>
+          </div>
+          <div class="fee-top"><span class="amt" id="feeAmt">Rs 38.6 lac</span><span id="feeOf">of Rs 44.2 lac</span></div>
+          <div class="fee-track"><i id="feeBar" style="width:87%"></i></div>
+          <div class="fee-rows" id="feeRows"></div>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <div><h3>Mark attendance</h3><p class="cap">Class 8-A &middot; Miss Fatima Noor</p></div>
+            <span class="badge b-pend" id="regBadge">Not submitted</span>
+          </div>
+          <div id="register"></div>
+          <div class="reg-foot">
+            <span id="regCount"></span>
+            <button class="btn primary" id="submitReg">Submit register</button>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <div><h3 id="boardTitle">Notice board</h3><p class="cap" id="boardCap">For staff and parents</p></div>
+            <div class="tabs" id="boardTabs">
+              <button class="on" data-tab="notices">Notices</button>
+              <button data-tab="timetable">Today</button>
+            </div>
+          </div>
+          <div id="tab-notices">
+            <div class="notice"><div class="ndate"><b>05</b><span>Jan</span></div>
+              <div><b>Winter break ends</b><p>School reopens Monday. Regular timings, assembly at 8:00 sharp.</p></div></div>
+            <div class="notice"><div class="ndate"><b>09</b><span>Jan</span></div>
+              <div><b>Parent&ndash;teacher meeting, Classes 9&ndash;10</b><p>December test results will be handed over in the main hall, 10 AM onwards.</p></div></div>
+            <div class="notice"><div class="ndate"><b>12</b><span>Jan</span></div>
+              <div><b>January fee vouchers</b><p>Vouchers go home with students on Friday. Last date without late fee is 15 January.</p></div></div>
+          </div>
+          <div id="tab-timetable" class="hidden">
+            <div class="tt-row"><time>8:00 &ndash; 8:40</time><b>Mathematics</b><span>8-A &middot; Rm 12</span></div>
+            <div class="tt-row"><time>8:40 &ndash; 9:20</time><b>English</b><span>8-A &middot; Rm 12</span></div>
+            <div class="tt-row now"><time>9:20 &ndash; 10:00</time><b>Urdu</b><span>8-A &middot; Rm 12</span></div>
+            <div class="tt-row"><time>10:00 &ndash; 10:20</time><b>Break</b><span>&mdash;</span></div>
+            <div class="tt-row"><time>10:20 &ndash; 11:00</time><b>Science</b><span>Lab 1</span></div>
+            <div class="tt-row"><time>11:00 &ndash; 11:40</time><b>Islamiat</b><span>8-A &middot; Rm 12</span></div>
+            <div class="tt-row"><time>11:40 &ndash; 12:20</time><b>Computer</b><span>Lab 2</span></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+var DATA = {
+  all:{label:"Whole school",students:"1,284",sHint:'<span class="up">+18</span> admissions this month',
+       teachers:"46",tHint:"2 on leave today",present:"94.2",pHint:"1,210 of 1,284 marked in",
+       fee:"Rs 38.6",feeHint:'<span class="warn">87%</span> of Rs 44.2 lac due',
+       att:[92,94,94,91,89,86],feeAmt:"Rs 38.6 lac",feeOf:"of Rs 44.2 lac",feePct:87,
+       feeRows:[["Paid in full","1,102 students"],["Partly paid","96 students"],["Still pending","86 students"],["Late fee waived","14 cases"]]},
+  "6":{label:"Class 6",students:"268",sHint:'<span class="up">+6</span> admissions this month',
+       teachers:"9",tHint:"All present today",present:"95.1",pHint:"255 of 268 marked in",
+       fee:"Rs 6.9",feeHint:'<span class="warn">89%</span> of Rs 7.8 lac due',
+       att:[94,96,95,93,90,88],feeAmt:"Rs 6.9 lac",feeOf:"of Rs 7.8 lac",feePct:89,
+       feeRows:[["Paid in full","238 students"],["Partly paid","17 students"],["Still pending","13 students"],["Late fee waived","3 cases"]]},
+  "7":{label:"Class 7",students:"254",sHint:'<span class="up">+4</span> admissions this month',
+       teachers:"9",tHint:"1 on leave today",present:"93.7",pHint:"238 of 254 marked in",
+       fee:"Rs 7.4",feeHint:'<span class="warn">86%</span> of Rs 8.6 lac due',
+       att:[91,93,94,90,88,84],feeAmt:"Rs 7.4 lac",feeOf:"of Rs 8.6 lac",feePct:86,
+       feeRows:[["Paid in full","216 students"],["Partly paid","21 students"],["Still pending","17 students"],["Late fee waived","2 cases"]]},
+  "8":{label:"Class 8",students:"241",sHint:'<span class="up">+3</span> admissions this month',
+       teachers:"10",tHint:"All present today",present:"94.6",pHint:"228 of 241 marked in",
+       fee:"Rs 7.8",feeHint:'<span class="warn">88%</span> of Rs 8.9 lac due',
+       att:[93,95,95,92,90,87],feeAmt:"Rs 7.8 lac",feeOf:"of Rs 8.9 lac",feePct:88,
+       feeRows:[["Paid in full","210 students"],["Partly paid","18 students"],["Still pending","13 students"],["Late fee waived","4 cases"]]},
+  "9":{label:"Class 9",students:"263",sHint:'<span class="up">+3</span> admissions this month',
+       teachers:"9",tHint:"1 on leave today",present:"92.8",pHint:"244 of 263 marked in",
+       fee:"Rs 8.1",feeHint:'<span class="warn">85%</span> of Rs 9.5 lac due',
+       att:[90,92,93,89,87,82],feeAmt:"Rs 8.1 lac",feeOf:"of Rs 9.5 lac",feePct:85,
+       feeRows:[["Paid in full","221 students"],["Partly paid","24 students"],["Still pending","18 students"],["Late fee waived","3 cases"]]},
+  "10":{label:"Class 10",students:"258",sHint:'<span class="up">+2</span> admissions this month',
+       teachers:"9",tHint:"All present today",present:"95.0",pHint:"245 of 258 marked in",
+       fee:"Rs 8.4",feeHint:'<span class="warn">89%</span> of Rs 9.4 lac due',
+       att:[93,95,95,94,91,89],feeAmt:"Rs 8.4 lac",feeOf:"of Rs 9.4 lac",feePct:89,
+       feeRows:[["Paid in full","217 students"],["Partly paid","16 students"],["Still pending","25 students"],["Late fee waived","2 cases"]]}
+};
+
+var PERF = [["Class 6",74,"#4a6fa5"],["Class 7",71,"#6b86ad"],["Class 8",76,"var(--navy)"],
+            ["Class 9",68,"var(--gold)"],["Class 10",79,"var(--burgundy)"]];
+
+var ADMISSIONS = [
+  {name:"Ayesha Khan",roll:"Roll 6-041",cls:"6-B",guardian:"Bilal Khan",date:"29 Dec",status:"Paid",kind:"b-ok",color:"#2f7a5c"},
+  {name:"Muhammad Ahmed Raza",roll:"Roll 9-118",cls:"9-A",guardian:"Shahid Raza",date:"28 Dec",status:"Paid",kind:"b-ok",color:"#16305c"},
+  {name:"Fatima Zahra",roll:"Roll 7-063",cls:"7-C",guardian:"Nasir Mehmood",date:"27 Dec",status:"Partly paid",kind:"b-pend",color:"#8a6414"},
+  {name:"Ali Hamza",roll:"Roll 8-092",cls:"8-A",guardian:"Rana Tariq",date:"26 Dec",status:"Paid",kind:"b-ok",color:"#4a6fa5"},
+  {name:"Hira Shahid",roll:"Roll 10-027",cls:"10-B",guardian:"Shahid Iqbal",date:"24 Dec",status:"Documents pending",kind:"b-doc",color:"#7a2434"},
+  {name:"Usman Ghani",roll:"Roll 6-055",cls:"6-A",guardian:"Abdul Ghani",date:"23 Dec",status:"Paid",kind:"b-ok",color:"#54677f"}
+];
+
+var REGISTER = [
+  {name:"Zainab Tariq",roll:"Roll 12",state:"P"},
+  {name:"Hamza Yousaf",roll:"Roll 18",state:"P"},
+  {name:"Mahnoor Aslam",roll:"Roll 23",state:"L"},
+  {name:"Bilal Hussain",roll:"Roll 07",state:"A"},
+  {name:"Iqra Batool",roll:"Roll 31",state:"P"},
+  {name:"Daniyal Ahmed",roll:"Roll 05",state:"P"}
+];
+
+var currentClass = "all";
+
+function el(id){return document.getElementById(id);}
+function initials(name){return name.split(" ").map(function(w){return w[0];}).slice(0,2).join("");}
+
+function renderStats(key){
+  var d = DATA[key];
+  el("stStudents").textContent = d.students;
+  el("stStudentsHint").innerHTML = d.sHint;
+  el("stTeachers").textContent = d.teachers;
+  el("stTeachersHint").textContent = d.tHint;
+  el("stPresent").innerHTML = d.present + "<small>%</small>";
+  el("stPresentHint").textContent = d.pHint;
+  el("stFee").innerHTML = d.fee + "<small> lac</small>";
+  el("stFeeHint").innerHTML = d.feeHint;
+  el("attCap").textContent = d.label + ", morning register";
+  el("feeAmt").textContent = d.feeAmt;
+  el("feeOf").textContent = d.feeOf;
+  el("feeBar").style.width = d.feePct + "%";
+  el("feeRows").innerHTML = d.feeRows.map(function(r){
+    return "<div><span>" + r[0] + "</span><b>" + r[1] + "</b></div>";
+  }).join("");
+  el("bars").innerHTML = d.att.map(function(v,i){
+    var cls = i === 2 ? "bar today" : (v < 88 ? "bar low" : "bar");
+    var h = Math.round((v - 70) / 30 * 96) + 8;
+    return '<div class="' + cls + '"><span class="pct">' + v + '%</span><i style="height:' + h + 'px"></i></div>';
+  }).join("");
+}
+
+function renderPerf(){
+  el("perf").innerHTML = PERF.map(function(p){
+    var strong = currentClass !== "all" && p[0] === "Class " + currentClass;
+    return '<div class="perf-row"><span' + (strong ? ' style="font-weight:700;color:var(--navy)"' : '') + '>' + p[0] +
+      '</span><div class="track"><i style="width:' + p[1] + '%;background:' + p[2] + '"></i></div><b>' + p[1] + '%</b></div>';
+  }).join("");
+}
+
+function renderAdmissions(){
+  var q = el("q").value.trim().toLowerCase();
+  var rows = ADMISSIONS.filter(function(a){
+    var inClass = currentClass === "all" || a.cls.indexOf(currentClass + "-") === 0;
+    var hit = !q || (a.name + " " + a.guardian + " " + a.cls).toLowerCase().indexOf(q) !== -1;
+    return inClass && hit;
+  });
+  el("admBody").innerHTML = rows.map(function(a){
+    return "<tr><td><div class='stu'><span class='ini' style='background:" + a.color + "'>" + initials(a.name) +
+      "</span><div><b>" + a.name + "</b><span>" + a.roll + "</span></div></div></td>" +
+      "<td>" + a.cls + "</td><td>" + a.guardian + "</td><td>" + a.date + "</td>" +
+      "<td><span class='badge " + a.kind + "'>" + a.status + "</span></td></tr>";
+  }).join("");
+  el("admEmpty").classList.toggle("hidden", rows.length > 0);
+  el("admCap").textContent = currentClass === "all"
+    ? "Latest enrolments, newest first"
+    : "Latest enrolments in Class " + currentClass;
+}
+
+function renderRegister(){
+  el("register").innerHTML = REGISTER.map(function(s,i){
+    function btn(state,label,cls){
+      return '<button data-i="' + i + '" data-state="' + state + '"' +
+        (s.state === state ? ' class="' + cls + '"' : '') + '>' + label + '</button>';
+    }
+    return '<div class="reg-row"><div class="who"><b>' + s.name + '</b><span>' + s.roll + '</span></div>' +
+      '<div class="seg">' + btn("P","Present","p-on") + btn("A","Absent","a-on") + btn("L","Late","l-on") + '</div></div>';
+  }).join("");
+  var p = REGISTER.filter(function(s){return s.state !== "A";}).length;
+  el("regCount").innerHTML = "<b>" + p + " of " + REGISTER.length + "</b> in class today";
+}
+
+var toastTimer;
+function toast(msg){
+  var t = el("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){t.classList.remove("show");}, 2600);
+}
+
+el("classbar").addEventListener("click", function(e){
+  var btn = e.target.closest(".chip");
+  if(!btn) return;
+  document.querySelectorAll(".chip").forEach(function(c){c.classList.remove("on");});
+  btn.classList.add("on");
+  currentClass = btn.dataset.cls;
+  renderStats(currentClass);
+  renderPerf();
+  renderAdmissions();
+});
+
+el("q").addEventListener("input", renderAdmissions);
+
+el("register").addEventListener("click", function(e){
+  var btn = e.target.closest("button[data-state]");
+  if(!btn) return;
+  REGISTER[+btn.dataset.i].state = btn.dataset.state;
+  el("regBadge").textContent = "Not submitted";
+  el("regBadge").className = "badge b-pend";
+  renderRegister();
+});
+
+el("submitReg").addEventListener("click", function(){
+  el("regBadge").textContent = "Submitted 9:24 AM";
+  el("regBadge").className = "badge b-ok";
+  toast("Class 8-A register submitted to the office.");
+});
+
+el("boardTabs").addEventListener("click", function(e){
+  var btn = e.target.closest("button[data-tab]");
+  if(!btn) return;
+  document.querySelectorAll("#boardTabs button").forEach(function(b){b.classList.remove("on");});
+  btn.classList.add("on");
+  var notices = btn.dataset.tab === "notices";
+  el("tab-notices").classList.toggle("hidden", !notices);
+  el("tab-timetable").classList.toggle("hidden", notices);
+  el("boardTitle").textContent = notices ? "Notice board" : "Today — Class 8-A";
+  el("boardCap").textContent = notices ? "For staff and parents" : "Wednesday, periods 1 to 6";
+});
+
+el("nav").addEventListener("click", function(e){
+  var a = e.target.closest("a");
+  if(!a) return;
+  document.querySelectorAll("#nav a").forEach(function(x){x.classList.remove("on");});
+  a.classList.add("on");
+});
+
+el("admitBtn").addEventListener("click", function(){ toast("Admission form opens here in the full system."); });
+el("exportBtn").addEventListener("click", function(){ toast("Preparing the December report as a spreadsheet."); });
+el("attLink").addEventListener("click", function(){ toast("Opening the full attendance register."); });
+
+renderStats("all");
+renderPerf();
+renderAdmissions();
+renderRegister();
+</script>
+</body>
+</html>
